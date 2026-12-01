@@ -272,3 +272,38 @@ no_gage_points:
     hand_geometry: "{inputs_dir}/hand/hand_geometry_nigua_Confluence.csv"
     hand_slope: 0.01046
     manning_n_options: [0.025, 0.040]
+
+# ---------------------------------------------------------------------
+# FLASH estimates tab (separate page: site/flash.html). Added 2026-12-01. NOT validated.
+# Source: FLASH_VG.ipynb Cells F4/F4b and the correction tests of 2026-12-01 (claude/rain-to-flow-moca-2026-12-01.md).
+# FLASH = NOAA/NSSL Flooded Locations And Simulated Hydrographs, MRMS-driven, uncalibrated (Flamig et al. 2020).
+# HP = the "hydrophobic" model: every drop of rain runs off (no soil), so it over-shoots typical floods.
+# ---------------------------------------------------------------------
+flash:
+  method_version: "FLASH v0.1"
+  status_label: "Research prototype, NOT validated. FLASH estimates only, kept apart from the virtual gages. Not an official NWS product."
+  url: "https://noaa-mrms-pds.s3.amazonaws.com/CARIB"
+  product: "FLASH_HP_MAXSTREAMFLOW_00.00"   # every 10 min, 0.005° CARIB grid (3000 x 6000)
+  hours_shown: 48
+  threads: 8
+  flag_window_h: 12          # "possible minor flood" if raw HP reached the NWS minor flow in the last 12 h
+  points:
+    Moca:
+      description: "Río Culebrinas at HWY 404 near Moca (USGS 50147800, NWS MOCP4). Test of the San Sebastián point."
+      usgs_site: "50147800"
+      lat_lon: [18.35974259, -67.0921687]   # NWPS MOCP4 reply, retrieved 2026-12-01 (inputs/nwps_raw/50147800.json)
+      pixel_row_col: [1327, 4580]           # row = (24.995 − lat)/0.005, col = (lon + 360 − 270.005)/0.005; channel pixel at the gauge
+      pixel_area_km2: 204                   # FLASH max streamflow ÷ max unit streamflow, 2024-05-08 23 UTC (USGS 184.4 km²)
+      # Corrected = raw HP ÷ 1.92: median FLASH-HP ÷ USGS peak over the Margarita (downstream gage) floods ≥ NWS action (Cell F4).
+      # Moca's own median over its 79 floods is the same (1.92). Leave-one-flood-out tests of 6 other corrections did not do better.
+      divisor: 1.92
+      # Likely range = raw HP ÷ 3.39 (low) to raw HP ÷ 0.97 (high): the 90th and 10th percentiles of HP ÷ USGS peak
+      # over the 79 Moca floods ≥ NWS action, 2021-05 → 2026-10 (8 in 10 floods fell inside). Learned at Moca itself.
+      range_divisors: {low: 3.39, high: 0.97}
+  notes:
+    what: "FLASH HP is the NOAA/NSSL FLASH model in which all rain runs off. It runs every 10 minutes on MRMS rain and is not calibrated. Each value is the largest flow FLASH expects at this spot over its run."
+    corrected: "Corrected = raw HP ÷ 1.92 (learned at the downstream Margarita gage; Moca's own value is the same). On 79 past floods (≥ NWS action flow, 2021–2026) its typical error was 35 %, and it reached the minor flood flow in only 1 of the 6 minor floods."
+    range: "Likely range = raw HP ÷ 3.39 to raw HP ÷ 0.97. The real peak fell inside it in 8 of 10 past floods."
+    flag: "Possible minor flood: raw HP reached the NWS minor flood flow in the last 12 h. In the past this caught all 6 minor floods, but only about 1 in 5 of these flags were real (22 false)."
+    gage: "The USGS gage at Moca is shown only for comparison; FLASH does not use it."
+    low: "The correction and the range were learned only on floods at or above the NWS action flow (2,661 cfs at Moca). Below that they are not tested."

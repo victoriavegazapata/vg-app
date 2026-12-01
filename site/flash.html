@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>FLASH estimates · Puerto Rico Virtual Gages</title>
+  <meta name="description" content="Research prototype: NOAA/NSSL FLASH HP flow estimates, corrected, at test points in Puerto Rico. NOT validated. Not an official NWS product.">
+  <link rel="stylesheet" href="style.css?v=18">
+</head>
+<body>
+  <div class="status" role="note">
+    <strong>Research prototype.</strong> <span id="status-text">NOT validated. FLASH estimates only. Not an official NWS product.</span>
+    <span class="version"><span id="method-version">FLASH v0.1</span></span>
+  </div>
+
+  <header class="top">
+    <h1>Puerto Rico Virtual Gages</h1>
+    <nav class="tabs" aria-label="Pages">
+      <a href="index.html">Virtual gages</a>
+      <a href="flash.html" aria-current="page">FLASH estimates</a>
+    </nav>
+    <p class="sub">Flow estimated from rain only, with the NOAA/NSSL FLASH model. Kept on its own page: these are not the virtual gages.
+      <span id="updated"></span></p>
+  </header>
+
+  <main class="flashmain" id="panel" aria-live="polite">
+    <p class="empty">Loading…</p>
+  </main>
+
+  <footer class="foot" id="footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"></script>
+  <script src="flash.js?v=1"></script>
+</body>
+</html>

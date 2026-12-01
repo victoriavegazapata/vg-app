@@ -102,3 +102,16 @@ td.num .lowtag { display: block; white-space: normal; }   /* own line under the 
 .cattable { width: 100%; margin-top: 6px; }
 .cattable .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 .catnote { border-left: 3px solid #EF6F3C; padding-left: 8px; }
+
+/* Page tabs (Virtual gages | FLASH estimates) */
+.tabs { display: flex; gap: 4px; margin: 10px 0 2px; border-bottom: 2px solid var(--line); }
+.tabs a { padding: 6px 14px; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; background: var(--panel); font-size: 14px; }
+.tabs a[aria-current="page"] { background: #fff; font-weight: 600; border-top: 3px solid var(--olive); margin-bottom: -2px; padding-bottom: 8px; }
+.tabs a:hover { background: #fff; }
+
+/* FLASH page */
+.flashmain { padding: 12px 16px 24px; max-width: 1100px; }
+.flashcard { border-top: 5px solid var(--olive); }
+.ftable { margin: 10px 0; max-width: 640px; }
+.flashchart { height: 420px; }
+.flashnotes p { font-size: 14px; margin: 6px 0; max-width: 900px; }
